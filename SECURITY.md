@@ -6,30 +6,11 @@ Report suspected vulnerabilities privately to [support@flintglade.com](mailto:su
 
 ## Release maintenance status
 
-On 2026-11-23, the RustSec check of crate versions in the
-[published v0.1.1 SBOM](https://github.com/flintglade-tools/proscenium/releases/download/v0.1.1/proscenium-0.1.1.cdx.json)
-matched 15 advisories across six dependencies. The versions below are from that
-SBOM. The listed updates cover those matches on each dependency's current version line.
-
-| Dependency in the published SBOM | Minimum version covering the listed advisories | Upstream advisories |
-| --- | --- | --- |
-| quinn-proto 0.11.16 | 0.11.19 | [0338](https://rustsec.org/advisories/RUSTSEC-2026-0338.html), [0339](https://rustsec.org/advisories/RUSTSEC-2026-0339.html), [0340](https://rustsec.org/advisories/RUSTSEC-2026-0340.html), [0341](https://rustsec.org/advisories/RUSTSEC-2026-0341.html), [0342](https://rustsec.org/advisories/RUSTSEC-2026-0342.html), [0523](https://rustsec.org/advisories/RUSTSEC-2026-0523.html), [0524](https://rustsec.org/advisories/RUSTSEC-2026-0524.html) |
-| quinn-udp 0.5.15 | 0.5.16 | [Truncated datagram handling](https://rustsec.org/advisories/RUSTSEC-2026-0538.html) |
-| rustls 0.23.41 | 0.23.46 | [TLS handshake validation](https://rustsec.org/advisories/RUSTSEC-2026-0285.html), [Session debug output](https://rustsec.org/advisories/RUSTSEC-2026-0346.html), [Certificate decompression](https://rustsec.org/advisories/RUSTSEC-2026-0348.html), [Key exchange](https://rustsec.org/advisories/RUSTSEC-2026-0349.html) |
-| rustls-webpki 0.103.13 | 0.103.16 | [Distrusted intermediate certificates](https://rustsec.org/advisories/RUSTSEC-2026-0382.html) |
-| url 2.5.8 | 2.5.9 | [Nested blob URL handling](https://rustsec.org/advisories/RUSTSEC-2026-0592.html) |
-| webpki-roots 1.0.8 | 1.0.10 | [Distrusted root/intermediate trust paths](https://rustsec.org/advisories/RUSTSEC-2026-0381.html) |
-
-The audit also reported a warning for the Unix-only
-[Tokio AsyncFd advisory](https://rustsec.org/advisories/RUSTSEC-2026-0386.html)
-against Tokio 1.52.3 and a registry yank for chacha20 0.10.1.
-
-The SBOM identifies dependency versions. Runtime reachability in the Windows
-executable depends on compiled features and the paths the application invokes.
-
-A **replacement Windows package is pending**. The release requires Windows
-tests, a production package smoke test with a signed license lease, and a
-regenerated SBOM, third-party notices and archive checksums.
+Proscenium 0.1.2 is the supported release. It replaces 0.1.1 and resolves the
+dependency advisories that matched the published v0.1.1 SBOM. The
+[v0.1.2 SBOM](https://github.com/flintglade-tools/proscenium/releases/download/v0.1.2/proscenium-0.1.2.cdx.json)
+passes a strict RustSec audit (vulnerabilities and warnings denied) against the
+advisory database of 2026-12-05. If you use 0.1.1, install 0.1.2.
 
 ## Enforced boundaries
 
