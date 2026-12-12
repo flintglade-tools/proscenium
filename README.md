@@ -1,38 +1,33 @@
 # Proscenium
 
-Proscenium is a local-first deterministic webhook reliability lab for Windows. It lets developers capture synthetic webhook traffic on loopback, build repeatable response sequences, inspect redacted events, replay them only to local receivers, and run scenario checks without placing payloads in a hosted service.
+Proscenium tests how a Windows application handles webhooks. Send a synthetic event to a local endpoint, inspect the redacted request and replay it to a receiver on the same computer. You can set a sequence of responses and repeat the test after changing your code.
 
-## Download
+## Install on Windows x64
 
-[Download the latest Windows x64 release](https://github.com/flintglade-tools/proscenium/releases/latest), then verify the ZIP against its published `.sha256` sidecar before extracting it.
+1. [Download the release ZIP and its matching `.sha256` file](https://github.com/flintglade-tools/proscenium/releases/latest).
+2. [Check the ZIP's SHA-256 hash](docs/INSTALL.md) against the value in the `.sha256` file. The initial release has no Authenticode signature, so Windows may show an unknown-publisher warning.
+3. Extract the verified ZIP to a folder you control. Start `proscenium.exe` there. The local interface opens in your browser.
 
-Windows may show an unrecognized-publisher warning because the initial release is not Authenticode-signed. The archive is deterministically packaged and checksum-verified in Flintglade's release process, and it is accompanied by a CycloneDX SBOM and third-party notices. Read [Installation](docs/INSTALL.md) before first launch.
+Flintglade builds the archive reproducibly and checks its hash before release. Each release includes a CycloneDX software bill of materials and third-party notices.
+
+## What stays on your computer
+
+Proscenium listens only on `127.0.0.1`. It generates a new bearer token at launch and requires it for control requests. Replays can reach only validated HTTP or HTTPS addresses on the same computer.
+
+Before saving an event, Proscenium redacts the headers and JSON fields you selected. Captured data stays local unless you export it. Scenario files cannot run scripts, load remote schemas or contain signing secrets.
+
+See [Security](SECURITY.md), [Privacy](docs/PRIVACY.md) and [Data removal](docs/DATA-REMOVAL.md).
 
 ## Free and Pro
 
-Free includes two endpoints and the newest 100 redacted events.
+The free edition provides two endpoints and keeps the latest 100 redacted events.
 
-Pro is a **$49 one-time, single-user license for the 0.x release family**. It adds advanced signature fixtures, schema assertions, mutation matrices, scenario CI/JUnit output, larger local retention, unlimited endpoints, and hash-chained evidence export.
+[Pro costs $49 through Stripe](https://licenses.flintglade.com/buy/proscenium). The one-time purchase licenses one user for the 0.x releases. Pro adds unlimited endpoints, longer local retention, advanced signature fixtures, schema checks, mutation matrices and hash-chained evidence exports. It can run scenarios in continuous integration and write JUnit results.
 
-[Buy Pro securely through Stripe](https://licenses.flintglade.com/buy/proscenium)
+Activation periodically renews a signed license lease. During a network outage, access lasts until that lease expires, up to 14 days. Refunds and payment disputes revoke access.
 
-Activation periodically refreshes a signed entitlement lease. Refunds and payment disputes revoke the entitlement; ordinary network outages retain access only through the signed offline lease, for at most fourteen days.
+## License and support
 
-## Safety boundaries
+This repository contains customer documentation and verified releases. The source code is proprietary. The [application license](LICENSE.txt) applies to the compiled software.
 
-- Proscenium binds to `127.0.0.1` only.
-- Control requests require a random per-launch bearer token.
-- Replay is limited to validated HTTP(S) loopback destinations.
-- Configured sensitive headers and JSON pointers are redacted before persistence.
-- Scenario files cannot execute scripts, load remote schemas, or contain signature secrets.
-- Captured data stays on the current machine unless you explicitly export it.
-
-See [Security](SECURITY.md), [Privacy](docs/PRIVACY.md), and [Data removal](docs/DATA-REMOVAL.md) for the exact boundaries.
-
-## Repository scope
-
-This repository distributes customer documentation and verified release artifacts. It does not publish the proprietary source code. The compiled application is governed by [LICENSE.txt](LICENSE.txt).
-
-## Support
-
-Email [support@flintglade.com](mailto:support@flintglade.com) for product, billing, refund, accessibility, privacy, or security help. Never send a full card number, password, token, private key, license key, or real customer payload.
+For product, billing, refund, accessibility, privacy or security questions, email [support@flintglade.com](mailto:support@flintglade.com). Leave out full card numbers, passwords, tokens, private keys, license keys and real customer payloads.
